@@ -6,7 +6,7 @@
 /*   By: cyelmo-l <cyelmo-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:12:45 by mjusdado          #+#    #+#             */
-/*   Updated: 2026/12/09 21:27:18 by cyelmo-l         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:40:10 by cyelmo-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,9 @@ static void	ft_filter_b(t_swap **a, t_swap **b, int next_bit, int max)
 	while (i < len_b)
 	{
 		if (next_bit >= max || (((*b)->index >> next_bit) & 1) == 1)
-			ft_pusha(a, b);
+			ft_push_a(a, b);
 		else
-			ft_rotatorb(b);
+			ft_rotator_b(b);
 		i++;
 	}
 }
@@ -66,9 +66,9 @@ void	radix(t_swap **a, t_swap **b)
 		while (j < lst_len)
 		{
 			if ((((*a)->index >> i) & 1) == 1)
-				ft_rotatora(a);
+				ft_rotator_a(a);
 			else
-				ft_pushb(b, a);
+				ft_push_b(b, a);
 			j++;
 		}
 		ft_filter_b(a, b, i + 1, max);

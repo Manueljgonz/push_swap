@@ -6,7 +6,7 @@
 /*   By: cyelmo-l <cyelmo-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:53:37 by mjusdado          #+#    #+#             */
-/*   Updated: 2026/12/09 21:27:51 by cyelmo-l         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:40:18 by cyelmo-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,12 @@ static void	ft_finish_a(t_swap **lista, int upa)
 {
 	while (upa > 0)
 	{
-		ft_rotatora(lista);
+		ft_rotator_a(lista);
 		upa--;
 	}
 	while (upa < 0)
 	{
-		ft_reverserotatora(lista);
+		ft_reverserotator_a(lista);
 		upa++;
 	}
 }
@@ -32,12 +32,12 @@ static void	ft_finish_b(t_swap **listb, int upb)
 {
 	while (upb > 0)
 	{
-		ft_rotatorb(listb);
+		ft_rotator_b(listb);
 		upb--;
 	}
 	while (upb < 0)
 	{
-		ft_reverserotatorb(listb);
+		ft_reverserotator_b(listb);
 		upb++;
 	}
 }
@@ -48,13 +48,13 @@ void	ft_up_both(t_swap **lista, t_swap **listb, int upa, int upb)
 {
 	while (upa > 0 && upb > 0)
 	{
-		ft_rotatorr(lista, listb);
+		ft_rotator_r(lista, listb);
 		upa--;
 		upb--;
 	}
 	while (upa < 0 && upb < 0)
 	{
-		ft_reverserotatorr(lista, listb);
+		ft_reverserotator_r(lista, listb);
 		upa++;
 		upb++;
 	}
@@ -79,7 +79,7 @@ void	insertion_sort(t_swap **a, t_swap **b)
 		upa = ft_up_calc(*a, ft_node_a_for_b(*a, node->index));
 		upb = ft_up_calc(*b, node->index);
 		ft_up_both(a, b, upa, upb);
-		ft_pusha(a, b);
+		ft_push_a(a, b);
 	}
 	upa = ft_up_calc(*a, 1);
 	ft_finish_a(a, upa);

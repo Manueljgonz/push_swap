@@ -6,7 +6,7 @@
 /*   By: cyelmo-l <cyelmo-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:44:38 by cyelmo-l          #+#    #+#             */
-/*   Updated: 2026/12/09 13:27:28 by cyelmo-l         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:40:10 by cyelmo-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ static void	chunknode_upper_b(t_swap **list, int node)
 	while ((*list)->index != node)
 	{
 		if (ft_up_calc(*list, node) > 0)
-			ft_rotatorb(list);
+			ft_rotator_b(list);
 		else
-			ft_reverserotatorb(list);
+			ft_reverserotator_b(list);
 	}
 }
 
@@ -34,7 +34,7 @@ static	void	node_selector_b(t_swap **a, t_swap **b, int chunklimit)
 	if (ft_nodeindex(*b, chunklimit) != 0)
 	{
 		chunknode_upper_b(b, chunklimit);
-		ft_pusha(a, b);
+		ft_push_a(a, b);
 	}
 }
 

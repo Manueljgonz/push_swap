@@ -6,7 +6,7 @@
 /*   By: cyelmo-l <cyelmo-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:44:38 by cyelmo-l          #+#    #+#             */
-/*   Updated: 2026/12/09 16:31:26 by cyelmo-l         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:40:10 by cyelmo-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,13 @@ static void	chunknode_upper_a(t_swap **a, t_swap **b, int bestnode, int mid)
 	while ((*a)->index != bestnode)
 	{
 		if (ft_up_calc(*a, bestnode) > 0)
-			ft_rotatora(a);
+			ft_rotator_a(a);
 		else
-			ft_reverserotatora(a);
+			ft_reverserotator_a(a);
 	}
-	ft_pushb(b, a);
+	ft_push_b(b, a);
 	if (bestnode <= mid && *b && (*b)->next)
-		ft_rotatorb(b);
+		ft_rotator_b(b);
 }
 
 // if_best_cost gives value to bestcost and bestnode

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lis_keep.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mjusdado <mjusdado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cyelmo-l <cyelmo-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:53:45 by mjusdado          #+#    #+#             */
-/*   Updated: 2026/12/01 20:52:49 by mjusdado         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:39:59 by cyelmo-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,12 +75,12 @@ void	ft_keep_tob(t_swap **a, t_swap **b)
 		while (*a && (*a)->keep != 0)
 		{
 			if (terminator <= (ft_lstlen(*a) / 2))
-				ft_rotatora(a);
+				ft_rotator_a(a);
 			else
-				ft_reverserotatora(a);
+				ft_reverserotator_a(a);
 		}
 		if (*a && (*a)->keep == 0)
-			ft_pushb(b, a);
+			ft_push_b(b, a);
 	}
 }
 
